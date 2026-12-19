@@ -35,13 +35,17 @@
 
 ---
 
-## ADR-03 : Sécurité RBAC et Contraintes d'Hébergement Gratuit
+## ADR-03 : Sécurité RBAC et Déploiement Auto-Hébergé (VM + Docker Compose)
 
-**Contexte :** Le projet doit être déployé exclusivement sur des offres 100 % gratuites (Vercel + Render + Neon/Supabase) sans compromettre la sécurité ni l'expérience utilisateur.
+**Contexte :** L'application doit être déployée publiquement sans frais, de manière reproductible, sécurisée et sans dégradation d'expérience (cold starts).
 
-**Décision retenue :**
+**Alternatives envisagées :**
+1. Déploiement éclaté sur plateformes PaaS gratuites (Vercel + Render + Neon), soumis au cold start (~30 s après 15 min d'inactivité sur Render gratuit) et au système de fichiers éphémère.
+2. Déploiement unifié sur une VM Linux dédiée via Docker Compose (`PostgreSQL 16` + `FastAPI` + `Nginx/Vite` + reverse proxy `Caddy`).
+
+**Décision retenue :** Option 2 (VM Linux + Docker Compose + Caddy).
+
+**Justification :**
 - **Authentification & RBAC :** JWT signés (HS256) avec expiration configurable, mots de passe hachés via `bcrypt`, et dépendances FastAPI strictes (`get_current_user`, `require_manager`). L'annulation d'une réservation vérifie systématiquement `reservation.user_id == current_user.id` sauf si rôle `manager`.
-- **CORS :** Liste blanche stricte via `CORS_ORIGINS` (URL Vercel de production + `localhost:5173`).
-- **Base persistante :** PostgreSQL hébergé sur Neon ou Supabase (évite l'expiration à 30 jours du plan Postgres gratuit de Render).
-- **Cold Start Render :** Route légère `GET /health` côté backend + composant `ColdStartBanner` côté React affichant un message clair si le réveil dépasse 2,5 secondes.
-- **Stockage éphémère :** Aucun upload disque local sur Render ; les images de salles utilisent uniquement des URLs externes (`image_url`).
+- **Same-origin & HTTPS automatique :** Caddy expose uniquement les ports `80/443`, gère automatiquement les certificats TLS Let's Encrypt lorsqu'un domaine est configuré, et route `/` vers le frontend et `/api/*`, `/docs`, `/health` vers le backend. PostgreSQL et FastAPI restent isolés sur le réseau interne Docker.
+- **Zéro cold start & persistance :** Le backend reste chaud en permanence et la base PostgreSQL persiste sur un volume Docker dédié. La route `GET /health` et le bandeau de statut frontend restent conservés pour le monitoring et la résilience réseau.

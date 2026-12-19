@@ -3,14 +3,14 @@
 ## 1. Objectifs du Sprint
 - Finaliser les contraintes métier (anti-chevauchement atomique, tarification dynamique -30 %, quota de 2 réservations actives, intégration `jours_feries_dz.json` / Nager.Date).
 - Compléter l'interface de recherche de disponibilités, réservation, annulation et tableau de bord gestionnaire.
-- Déployer en production (Vercel + Render + Neon) et préparer la soutenance / audit de code.
+- Déployer en production sur la VM Linux (Docker Compose + Caddy) et préparer la soutenance / audit de code.
 
 ## 2. Répartition et Tâches Accomplies
 - **Backend & Déploiement (Bahitto) :**
   - [ ] Tests unitaires et d'intégration complets (`pytest`).
-  - [ ] Déploiement Neon PostgreSQL + Render + vérification `/health` et `/docs`.
+  - [ ] Déploiement VM (Docker Compose : PostgreSQL, FastAPI, Nginx, Caddy) + vérification `/health` et `/docs`.
 - **Frontend (Fany) :**
-  - [ ] Parcours complet de réservation, affichage du détail tarifaire et gestion du cold start Render.
+  - [ ] Parcours complet de réservation, affichage du détail tarifaire et états de chargement / erreurs API.
   - [ ] Espace Gestionnaire (CRUD salles + liste réservations).
 - **Design, Documentation & Backend (Sarah) :**
   - [ ] Mise à jour finale des diagrammes UML pour fidélité stricte au code réel.

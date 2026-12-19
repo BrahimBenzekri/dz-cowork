@@ -1,54 +1,62 @@
-# Guide de Déploiement Gratuit — DZ-Cowork
+# Guide de Déploiement sur VM Linux (Docker Compose + Caddy) — DZ-Cowork
 
-Architecture cible 100 % gratuite (sans carte bancaire) :
-- **Base de données PostgreSQL :** Neon (ou Supabase)
-- **Backend FastAPI :** Render (Web Service gratuit)
-- **Frontend React/Vite :** Vercel (Hobby gratuit)
+L'application complète (PostgreSQL 16, Backend FastAPI, Frontend React/Nginx et Reverse Proxy Caddy) est déployée sur une machine virtuelle Linux dédiée via Docker Compose.
 
----
+## 1. Prérequis sur la VM
 
-## 1. Base de données PostgreSQL (Neon)
+- Ubuntu / Debian Linux avec accès SSH
+- Docker Engine et Docker Compose v2 installés (`docker compose version`)
+- Ports `80` et `443` ouverts dans le pare-feu (`ufw allow 80/tcp && ufw allow 443/tcp`)
 
-1. Créer un compte gratuit sur [neon.tech](https://neon.tech) et créer un projet `dz-cowork`.
-2. Copier la chaîne de connexion PostgreSQL (ex. `postgresql://user:pass@ep-xxx.eu-central-1.aws.neon.tech/neondb?sslmode=require`).
-3. Le backend convertit automatiquement `postgresql://` ou `postgres://` vers `postgresql+psycopg://`.
+## 2. Cloner le dépôt et configurer `.env`
 
----
+```bash
+git clone https://github.com/<OWNER>/dz-cowork.git
+cd dz-cowork
+cp .env.example .env
+```
 
-## 2. Backend FastAPI (Render)
+Éditer `.env` avec les valeurs de production :
 
-1. Créer un compte gratuit sur [render.com](https://render.com) et connecter le dépôt GitHub.
-2. Créer un **Web Service** (ou importer directement `render.yaml`) avec les paramètres suivants :
-   - **Root Directory :** `backend`
-   - **Runtime :** Python 3
-   - **Build Command :** `pip install -r requirements.txt`
-   - **Start Command :** `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path :** `/health`
-3. Configurer les variables d'environnement sur Render :
-   - `PYTHON_VERSION` = `3.12.8`
-   - `ENVIRONMENT` = `production`
-   - `DEBUG` = `false`
-   - `DATABASE_URL` = *(URL PostgreSQL copiée depuis Neon)*
-   - `JWT_SECRET_KEY` = *(chaîne aléatoire longue, ex. `openssl rand -hex 32`)*
-   - `CORS_ORIGINS` = `https://<votre-app>.vercel.app,http://localhost:5173`
-4. Une fois le déploiement actif, vérifier `https://<votre-api>.onrender.com/health` et `https://<votre-api>.onrender.com/docs`.
-5. Peupler la base de démonstration une première fois depuis votre machine (en pointant `DATABASE_URL` vers Neon) :
-   ```bash
-   cd backend
-   DATABASE_URL="postgresql://..." .venv/bin/python seed.py
-   ```
+```dotenv
+# Mettre votre nom de domaine pour HTTPS automatique (ou :80 pour un accès par IP)
+DOMAIN=dzcowork.votre-domaine.dz
 
----
+POSTGRES_USER=dzcowork
+POSTGRES_PASSWORD=<mot-de-passe-fort>
+POSTGRES_DB=dzcowork
 
-## 3. Frontend React / Vite (Vercel)
+# Générer avec : openssl rand -hex 32
+JWT_SECRET_KEY=<cle-secrete-aleatoire-longue>
+CORS_ORIGINS=https://dzcowork.votre-domaine.dz
 
-1. Créer un compte gratuit sur [vercel.com](https://vercel.com) et importer le dépôt GitHub.
-2. Configurer le projet :
-   - **Root Directory :** `frontend`
-   - **Framework Preset :** Vite
-   - **Build Command :** `npm run build`
-   - **Output Directory :** `dist`
-3. Ajouter la variable d'environnement :
-   - `VITE_API_BASE_URL` = `https://<votre-api>.onrender.com`
-4. Déployer. Le fichier `frontend/vercel.json` gère automatiquement le routage SPA React Router.
-5. Mettre à jour `CORS_ORIGINS` sur Render avec l'URL Vercel finale.
+# Vide en prod : Caddy proxifie /api, /docs et /health sur la même origine
+VITE_API_BASE_URL=
+```
+
+## 3. Construire et démarrer la stack
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+Le conteneur `backend` exécute automatiquement `alembic upgrade head` au démarrage avant de lancer Uvicorn.
+
+## 4. Peupler les données de démonstration (première installation)
+
+```bash
+docker compose -f docker-compose.prod.yml exec backend python seed.py
+```
+
+## 5. Vérification
+
+- Frontend : `https://<DOMAIN>/` (ou `http://<IP_VM>/`)
+- Healthcheck API : `https://<DOMAIN>/health`
+- Documentation Swagger : `https://<DOMAIN>/docs`
+
+## 6. Mise à jour après un merge sur `main`
+
+```bash
+git pull origin main
+docker compose -f docker-compose.prod.yml up -d --build
+```

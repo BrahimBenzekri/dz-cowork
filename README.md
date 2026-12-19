@@ -14,9 +14,9 @@ Plateforme web permettant aux étudiants et freelances en Algérie de réserver 
 
 ## Liens du Projet
 
-- **Frontend déployé (Vercel) :** *(à compléter après déploiement)*
-- **API Backend (Render) :** *(à compléter après déploiement)*
+- **Application déployée (VM / Docker + Caddy) :** *(à compléter après déploiement)*
 - **Documentation API Swagger (`/docs`) :** *(à compléter après déploiement)*
+- **Healthcheck API (`/health`) :** *(à compléter après déploiement)*
 - **Tableau Kanban (GitHub Projects / Trello) :** *(à compléter)*
 
 ## Comptes de Démonstration (via `seed.py`)
@@ -94,5 +94,5 @@ npm run build
 
 - [Diagrammes UML (Mermaid)](docs/uml/)
 - [Journal des Décisions d'Architecture (ADR)](docs/ADR.md)
-- [Guide de Déploiement Gratuit](docs/DEPLOYMENT.md)
+- [Guide de Déploiement VM (Docker Compose + Caddy)](docs/DEPLOYMENT.md)
 - [Rapport Sprint 1](docs/SPRINT_1.md) | [Rapport Sprint 2](docs/SPRINT_2.md)

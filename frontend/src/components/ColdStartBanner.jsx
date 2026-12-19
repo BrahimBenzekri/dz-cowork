@@ -38,7 +38,7 @@ export default function ColdStartBanner() {
       }`}
     >
       {status === 'waking'
-        ? 'Réveil du serveur backend en cours (Render gratuit, ~30s)... Merci de patienter.'
+        ? 'Connexion au serveur backend en cours... Merci de patienter.'
         : 'Impossible de joindre le serveur API pour le moment.'}
     </div>
   );
