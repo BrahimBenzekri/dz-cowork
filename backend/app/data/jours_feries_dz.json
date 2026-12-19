@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-01-01",
+    "name": "Jour de l'An",
+    "is_closed": true,
+    "surcharge_rate": 0.0
+  },
+  {
+    "date": "2026-01-12",
+    "name": "Yennayer (Nouvel An Amazigh)",
+    "is_closed": false,
+    "surcharge_rate": 0.2
+  },
+  {
+    "date": "2026-03-20",
+    "name": "Aïd el-Fitr",
+    "is_closed": true,
+    "surcharge_rate": 0.0
+  },
+  {
+    "date": "2026-05-01",
+    "name": "Fête du Travail",
+    "is_closed": true,
+    "surcharge_rate": 0.0
+  },
+  {
+    "date": "2026-05-27",
+    "name": "Aïd el-Adha",
+    "is_closed": true,
+    "surcharge_rate": 0.0
+  },
+  {
+    "date": "2026-06-17",
+    "name": "Awal Moharram",
+    "is_closed": false,
+    "surcharge_rate": 0.2
+  },
+  {
+    "date": "2026-06-26",
+    "name": "Achoura",
+    "is_closed": false,
+    "surcharge_rate": 0.2
+  },
+  {
+    "date": "2026-07-05",
+    "name": "Fête de l'Indépendance",
+    "is_closed": true,
+    "surcharge_rate": 0.0
+  },
+  {
+    "date": "2026-08-26",
+    "name": "Mawlid Ennabaoui",
+    "is_closed": false,
+    "surcharge_rate": 0.2
+  },
+  {
+    "date": "2026-11-01",
+    "name": "Anniversaire de la Révolution",
+    "is_closed": true,
+    "surcharge_rate": 0.0
+  }
+]
