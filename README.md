@@ -1,6 +1,6 @@
 # DZ-Cowork — Réservation de Salles de Travail & Espaces d'Étude
 
-![CI Status](https://github.com/OWNER/dz-cowork/actions/workflows/ci.yml/badge.svg)
+![CI Status](https://github.com/BrahimBenzekri/dz-cowork/actions/workflows/ci.yml/badge.svg)
 
 Plateforme web permettant aux étudiants et freelances en Algérie de réserver des créneaux horaires dans des salles de coworking ou boxes de révision universitaires, avec vérification anti-chevauchement transactionnelle, tarification dynamique et prise en compte des jours fériés algériens.
 
@@ -17,7 +17,7 @@ Plateforme web permettant aux étudiants et freelances en Algérie de réserver 
 - **Application déployée (VM / Docker + Caddy) :** *(à compléter après déploiement)*
 - **Documentation API Swagger (`/docs`) :** *(à compléter après déploiement)*
 - **Healthcheck API (`/health`) :** *(à compléter après déploiement)*
-- **Tableau Kanban (GitHub Projects / Trello) :** *(à compléter)*
+- **Tableau Kanban (GitHub Projects) :** https://github.com/users/BrahimBenzekri/projects/1
 
 ## Comptes de Démonstration (via `seed.py`)
 

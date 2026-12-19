@@ -11,7 +11,7 @@ L'application complète (PostgreSQL 16, Backend FastAPI, Frontend React/Nginx et
 ## 2. Cloner le dépôt et configurer `.env`
 
 ```bash
-git clone https://github.com/<OWNER>/dz-cowork.git
+git clone https://github.com/BrahimBenzekri/dz-cowork.git
 cd dz-cowork
 cp .env.example .env
 ```
